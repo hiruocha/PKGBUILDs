@@ -206,7 +206,7 @@ package() {
 
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/$_launcher" <<'EOF'
 #!/bin/sh
-exec /usr/lib/zen-browser/zen "$@"
+exec /usr/lib/zen-browser/zen --allow-downgrade "$@"
 EOF
   ln -s "$_launcher" "$pkgdir/usr/bin/zen"
 
