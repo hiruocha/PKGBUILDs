@@ -97,6 +97,9 @@ prepare() {
   cd "$srcdir"
   rm -f "$srcdir/.mozconfig" "$srcdir/mozconfig"
 
+  printf '%s\n' "$pkgver" >browser/config/version.txt
+  printf '%s\n' "$pkgver" >browser/config/version_display.txt
+
   patch -Np1 -i "$srcdir/0004-Use-wasm32-wasip1-target.patch"
   patch -Np1 -i "$srcdir/0005-Fix-cbindgen-BudgetType_VALUES-COUNT-issue.patch"
 
@@ -127,6 +130,7 @@ ac_add_options --with-distribution-id=org.archlinux
 ac_add_options --with-unsigned-addon-scopes=app,system
 ac_add_options --allow-addon-sideload
 export MOZILLA_OFFICIAL=1
+export ZEN_FIREFOX_VERSION=$(tail -n1 config/milestone.txt)
 
 # System libraries
 ac_add_options --with-system-nspr
